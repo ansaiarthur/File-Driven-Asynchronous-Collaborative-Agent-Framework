@@ -1,0 +1,12 @@
+# 通用
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+secrets/
+.cache/
+.tmp/
+
+# 依具体技术栈补充，例如 node_modules、.venv、dist、build、coverage 等。

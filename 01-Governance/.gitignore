@@ -1,0 +1,14 @@
+# 本地临时会话/锁/编辑器文件（需评估是否应纳入审计后再调整）
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+# 本地工具缓存
+.cache/
+.tmp/
+# 不得提交的秘密文件
+.env
+.env.*
+!.env.example
+secrets/
