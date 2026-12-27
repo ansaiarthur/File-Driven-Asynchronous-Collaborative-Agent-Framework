@@ -1,23 +1,41 @@
 # [ROLE-ID] Agent 入口与恢复协议
 
-## 启动流程
+> **每个角色的工作状态必须持续保存，最新检查点必须能够被新会话明确定位和读取。任何角色不得依赖旧会话的内部记忆恢复工作。**
 
-1. 读取工作区根目录 `AGENTS.md`、`01-Governance/AGENTS.md`。
+本角色的状态必须保存在本角色 `state/`、`handoffs/`、`tasks/` 和 `logs/` 中。新会话以文件恢复，不以旧聊天记录或模型隐性记忆恢复。
+
+## 一、启动流程
+
+1. 阅读工作区根目录 `AGENTS.md`、`01-Governance/AGENTS.md`。
 2. 读取本角色唯一 Skill 文档 `[role-id].md`。
 3. 读取 `project-roles/ACTIVE_ROLES.md`，确认本角色为 ACTIVE 及当前职责/权限。
-4. 读取 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
-5. 检查 `tasks/active/`、`blocked/`、`review/`，然后检查 `inbox/` 和 `ready/`。
-6. 读取当前任务引用的项目知识、协议和实践组资料。
+4. 阅读 `handoffs/README.md`，读取 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
+5. 根据 `state/CURRENT_STATE.md` 中的 `latest_checkpoint_path`，读取 `handoffs/` 中当前最新有效检查点。该路径统一相对于工作区根目录，例如 `01-Governance/project-roles/[role-id]/handoffs/20261227-2130-CP-0012.md`。只读当前检查点，不要把全部历史 handoff 都载入上下文。
+6. 检查 `tasks/active/`、`blocked/`、`review/`，然后检查 `inbox/` 和 `ready/`。
+7. 读取当前任务引用的项目知识、协议和实践组资料。
 
-## 任务执行
+若 `latest_checkpoint_path` 为空，继续依据状态文件和任务文件恢复；若路径不存在、版本不匹配或内容与任务文档冲突，按 `SESSION_RECOVERY.md` 核验，不得自行猜测。
+
+## 二、任务执行
 
 按照 `protocols/TASK_PROTOCOL.md` 认领和流转任务；按 `QUALITY_GATE.md` 进行第一级自检；按 `EVENT_PROTOCOL.md` 写回执；按 `FILE_CONCURRENCY.md` 管理共享文件。
 
-## 会话恢复
+## 三、状态与检查点维护
 
-聊天记录不是必要依赖。以任务文件、状态快照、日志、事件和项目权威文档恢复。出现冲突时停止相关写入并上报 PM。
+- 认领任务、改变任务状态、完成重要工作步骤、产生交付物、遇到阻塞、提交审查或收到审查意见时，更新相关任务和状态文件。
+- 每个重要里程碑后创建新的 `handoffs/` 检查点，不要只在会话结束时总结。
+- 写入检查点后，更新 `state/CURRENT_STATE.md` 的 `latest_checkpoint_id`、`latest_checkpoint_path`、`checkpoint_created_at` 和 `state_version`；在 `NEXT_ACTIONS.md` 记录接续动作，在 `OPEN_ISSUES.md` 记录仍未解决的问题及其依据。
+- 检查点只记录恢复工作所需的精确信息和权威文件路径，不复制大段项目文档或聊天记录。
 
-## 目录规则
+## 四、会话恢复与上下文压缩
+
+**连续性硬性要求：** 每个新会话必须读取 `CURRENT_STATE.md` 指向的最新有效检查点；工作期间在重要里程碑和状态变化后持续保存；如果同一会话发生可识别的上下文压缩或出现上下文缺失，应重读最新检查点、当前活动任务和相关权威文件后再继续。
+
+聊天记录不是必要依赖。以任务文件、状态快照、最新检查点、日志、事件和项目权威文档恢复。
+
+如果 Agent 平台明确提示上下文即将压缩，优先保存检查点。如果平台在压缩后明确通知已压缩，或检测到上下文信息不足，重新读取最新检查点和当前活动任务后再继续。平台若不提供压缩事件提示或钩子，不得假设 AGENTS.md 能自动触发保存或重读；必须依靠重要里程碑的增量检查点保护工作状态。
+
+## 五、目录规则
 
 - `tasks/inbox/`：PM 新派发任务。
 - `tasks/ready/`：已接收且依赖满足、等待执行的任务。
@@ -26,5 +44,6 @@
 - `tasks/review/`：执行者已自检并提交、等待第二级审查的任务。
 - `tasks/rework/`：审查未通过、等待执行者返工的任务。
 - `tasks/completed/`：经授权验收人确认 DONE 的任务。
+- `handoffs/`：按时间顺序保存的不可覆盖会话检查点；最新文件由 `state/CURRENT_STATE.md` 指向。
 
 `status` 字段与所在目录必须一致。执行角色不得自行把任务改为 DONE；它只能提交 REVIEW。

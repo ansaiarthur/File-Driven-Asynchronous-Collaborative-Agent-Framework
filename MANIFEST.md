@@ -1,6 +1,6 @@
 # 文档清单
 
-本包包含以下文件：
+本包包含以下文件（共 89 个文件）：
 
 - `01-Governance/.gitignore`
 - `01-Governance/AGENTS.md`
@@ -87,4 +87,7 @@
 - `02-Implementation/src/.gitkeep`
 - `02-Implementation/tests/.gitkeep`
 - `AGENTS.md`
+- `CHANGELOG-v2.3.1.md`
+- `CHANGELOG-v2.3.2.md`
 - `README.md`
+- `MANIFEST.md`

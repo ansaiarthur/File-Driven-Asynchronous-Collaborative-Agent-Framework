@@ -2,6 +2,10 @@
 
 ## 1. 适用范围
 
+> **每个角色的工作状态必须持续保存，最新检查点必须能够被新会话明确定位和读取。任何角色不得依赖旧会话的内部记忆恢复工作。**
+
+这是本工作区所有角色和所有 Agent 会话必须遵守的基础原则。其具体执行方式以 `01-Governance/protocols/SESSION_RECOVERY.md` 为准。
+
 本文件适用于本项目工作区内的所有 Agent 会话。它是导航入口，不是项目全部知识的副本。
 
 ## 2. 工作空间结构
@@ -13,10 +17,13 @@
 
 1. 阅读本文件。
 2. 阅读 `01-Governance/AGENTS.md`。
-3. 阅读自己角色目录中的 `AGENTS.md` 和唯一 Skill 文档；PM 角色读取 `01-Governance/PM/AGENTS.md` 与 `pm.md`。
+3. 阅读自己角色目录中的 `AGENTS.md` 和唯一 Skill 文档；PM 读取 `01-Governance/PM/AGENTS.md` 与 `pm.md`。
 4. 阅读角色 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
-5. 检查自己负责的任务队列，先处理已认领任务，再按优先级处理新任务。
-6. 只加载当前任务所引用的项目知识、接口契约、决策和实践组文件，不要无差别读取全部历史。
+5. **从 `state/CURRENT_STATE.md` 中找到 `latest_checkpoint_path`，读取该角色 `handoffs/` 中指向的最新有效检查点。该路径统一相对于工作区根目录。**同时阅读 `handoffs/README.md` 了解规则。不得把读取全部历史交接文档作为启动步骤。
+6. 检查自己负责的任务队列，先处理已认领任务，再按优先级处理新任务。
+7. 只加载当前任务所引用的项目知识、接口契约、决策和实践组文件，不要无差别读取全部历史。
+
+若 `latest_checkpoint_path` 为空，表示尚未生成检查点；继续依据状态文件和任务文件恢复。若指向的文件不存在，按 `SESSION_RECOVERY.md` 的异常恢复规则处理，不得静默猜测。
 
 ## 4. 共同强制原则
 
@@ -28,6 +35,10 @@
 - 所有提交、审查、阻塞、重要决策必须形成可追溯文件记录。
 - 实际代码和产品交付物写入 `02-Implementation/`；任务、回执、日志和审查报告写入 `01-Governance/`。
 - 角色数量和专业分工以 `project-roles/ACTIVE_ROLES.md` 为准；不得假设项目必然拥有某个固定角色。
+- **持续保存工作状态：** 每个角色在重要里程碑、任务状态变化、关键文件/交付物变更、决策或阻塞发生后，必须及时更新状态文件并创建检查点；不得把“上下文快满时才生成交接文档”作为唯一保护措施。
+- **新会话必须读取最新检查点：** 以角色 `state/CURRENT_STATE.md` 中的 `latest_checkpoint_path` 唯一指针定位并读取最新有效 handoff，再与任务文件和权威资料交叉核对。
+- **不得依赖旧会话内部记忆：** 聊天记录和模型隐性记忆只能作为辅助，不能代替落盘状态。
+- **交接检查点用于恢复工作连续性，不取代任务文件、正式需求、ADR、审查报告等权威资料。**
 
 ## 5. 协议入口
 
@@ -36,7 +47,7 @@
 - 任务与状态：`01-Governance/protocols/TASK_PROTOCOL.md`
 - 事件与回执：`01-Governance/protocols/EVENT_PROTOCOL.md`
 - 两重质量验证：`01-Governance/protocols/QUALITY_GATE.md`
-- 会话恢复：`01-Governance/protocols/SESSION_RECOVERY.md`
+- 会话恢复与检查点：`01-Governance/protocols/SESSION_RECOVERY.md`
 - 文件并发：`01-Governance/protocols/FILE_CONCURRENCY.md`
 - 变更管理：`01-Governance/protocols/CHANGE_CONTROL.md`
 - 角色生命周期：`01-Governance/protocols/ROLE_LIFECYCLE.md`
