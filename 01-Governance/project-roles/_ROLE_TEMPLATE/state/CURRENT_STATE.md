@@ -37,3 +37,14 @@
 - 当前任务：`[路径]`
 - 项目知识/接口/决策：`[路径]`
 - 最近检查点：`[与上方 latest_checkpoint_path 一致]`
+
+## 定向通知处理状态
+
+- last_notice_check_at：`NONE`（最近一次发现新通知并完成处理/登记的时间；从未发现过新通知则为 NONE）
+- handled_notice_ids：`[]`（已完成本地处理或已完成安全停机上报的 notice_id；只保留最近 50 条已闭环项）
+- open_action_notice_ids：`[]`（已读到但尚未完成落实或未完成上报的 URGENT_STOP / ACTION_REQUIRED notice_id）
+
+近期处理记录（最多保留最近 20 条；更早记录保留在 logs/、任务卡执行记录或检查点中）：
+
+| notice_id | level | 关联任务 | 处理结果 | 依据/事件/记录路径 | 处理时间 |
+|---|---|---|---|---|---|

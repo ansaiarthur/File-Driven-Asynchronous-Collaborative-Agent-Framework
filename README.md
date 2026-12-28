@@ -1,4 +1,4 @@
-# 多 Agent 文件驱动项目协作框架 V2.3.2
+# 多 Agent 文件驱动项目协作框架 V2.4.0
 
 > **核心原则：角色可以替换，会话可以销毁，模型可以更换，但项目的工作状态不能依赖它们而消失。**
 > 
@@ -72,13 +72,13 @@ Project-Workspace/
 ```text
 请接管本项目中的【角色ID】角色。
 项目工作区路径：【本地路径】。
-请先读取项目根目录 AGENTS.md，再读取 01-Governance/AGENTS.md、该角色目录的 AGENTS.md 和该角色唯一的 Skill 文档。读取 state/CURRENT_STATE.md、NEXT_ACTIONS.md、OPEN_ISSUES.md，并根据 CURRENT_STATE.md 中的 latest_checkpoint_path 读取 handoffs/ 中最新有效检查点；不要批量读取全部历史 handoffs。严格执行会话恢复协议，并核对当前任务文件和权威项目资料。不要依赖其他会话的聊天记忆。恢复后向我报告状态版本、最新检查点、当前任务、最后完成步骤、下一步行动、未解决问题和发现的冲突，然后等待指示。
+请先读取项目根目录 AGENTS.md，再读取 01-Governance/AGENTS.md、该角色目录的 AGENTS.md 和该角色唯一的 Skill 文档。读取 state/CURRENT_STATE.md、NEXT_ACTIONS.md、OPEN_ISSUES.md，并根据 CURRENT_STATE.md 中的 latest_checkpoint_path 读取 handoffs/ 中最新有效检查点；不要批量读取全部历史 handoffs。严格执行会话恢复协议，并核对当前任务文件和权威项目资料，并检查 01-Governance/PM/outbox/notices/【角色ID】/ 中未处理的定向通知（若目录不存在则跳过）。不要依赖其他会话的聊天记忆。恢复后向我报告状态版本、最新检查点、当前任务、最后完成步骤、下一步行动、未处理定向通知、未解决问题和发现的冲突，然后等待指示。
 ```
 
 ### 要求 PM 检查所有回执
 
 ```text
-请按 EVENT_PROTOCOL.md 检查 PM 收件箱中的新任务提交通知、审查结果和阻塞报告。对每个事件进行去重、核对关联任务和交付证据，按 QUALITY_GATE.md 处理；需要独立审查的，请向 ACTIVE_ROLES.md 中具备相应审查能力的角色下发审查任务。通过后按协议关闭任务；不通过则安排返工。不要把未验收任务标记为 DONE。最后更新索引和 PM 状态并汇报结果。
+请按 EVENT_PROTOCOL.md 检查 PM 收件箱中的新任务提交通知、审查结果、阻塞报告以及 clarifications 中的澄清请求；对 task-submissions 和 review-results 中的文件先按 event_type 分流，EVENT_CORRECTION 按更正规则处理、不要新建重复审查任务。对每个事件进行去重、核对关联任务和交付证据，并顺带核对回执未决项与最新 PM 决策是否一致（差异在 ACK 和审查说明中注明，不改原回执），按 QUALITY_GATE.md 处理；需要独立审查的，请向 ACTIVE_ROLES.md 中具备相应审查能力的角色下发审查任务。通过后按协议关闭任务；不通过则安排返工。不要把未验收任务标记为 DONE。最后更新索引和 PM 状态并汇报结果。
 ```
 
 ### 专业角色完成后
@@ -123,3 +123,9 @@ Project-Workspace/
 - 任何角色不得依赖旧会话内部记忆恢复工作；任务状态、最后完成步骤、准确停留位置、下一步和未决问题必须在项目文件中可定位。
 - 同一会话发生可识别的上下文压缩或上下文缺失时，应重新读取最新检查点、当前任务和必要权威文件后再继续。
 - 自动上下文压缩是否能触发保存/重读，取决于 Agent 软件是否提供警告或生命周期钩子；不能仅靠 Markdown 协议保证，故必须采用里程碑式增量保存。
+
+## 9. V2.4.0 提交前新鲜度与 PM 定向通知
+
+- 提交审查前：执行角色必须核实“本次环境”来自本次实测，扫描任务创建后（含认领前后）的外部权威决策与基线变化，更新自己的未决问题后再定稿交付 commit，避免把旧快照写进冻结版本和不可变回执。
+- 运行中重大约束变化：PM 更新正式决策和受影响任务卡后，向 `01-Governance/PM/outbox/notices/<角色ID>/` 发布只读定向通知；执行角色在开始高风险步骤前、里程碑保存前和提交前检查（`URGENT_STOP` 需随时先停受影响动作）。
+- 通知不是任务：通知不放进 `tasks/inbox/`，接收者在自己的 `state/CURRENT_STATE.md` 记录处理状态；更正已发事件用 `EVENT_CORRECTION`，澄清请求统一进 `01-Governance/PM/inbox/clarifications/`。

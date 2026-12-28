@@ -39,7 +39,7 @@
 4. `project-roles/ACTIVE_ROLES.md` 中当前角色条目（PM 则读取 PM 入口规定的管理索引）。
 5. 当前角色 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
 6. 阅读当前角色 `handoffs/README.md`，再读取 `CURRENT_STATE.md` 的 `latest_checkpoint_path` 指向的最新有效检查点。
-7. 检查活动任务队列、阻塞任务、待审查任务和新任务；PM 还需扫描自己的事件收件箱。
+7. 检查活动任务队列、阻塞任务、待审查任务和新任务；PM 还需扫描自己的事件收件箱（含 `01-Governance/PM/inbox/clarifications/new/`）。专业角色在恢复活动任务前，检查 `01-Governance/PM/outbox/notices/<自己的role_id>/` 中未处理（不在 `handled_notice_ids` 内）或记录在 `CURRENT_STATE.md` `open_action_notice_ids` 的通知；未闭环的 `URGENT_STOP` / `ACTION_REQUIRED` 优先按 `EVENT_PROTOCOL.md` §10 处理，再执行 handoff 中的“下一步”。
 8. 按当前任务引用按需加载项目知识、决策、接口契约和实践组文件。
 
 只读取最新有效检查点，不要默认读取全部历史 handoffs。若 `latest_checkpoint_path` 为空，说明尚无检查点，依据状态文件和任务文件恢复。若其指向的文件不存在或不可读，检查 handoffs 中最新的有效候选文件并交叉核对；不得把未经核验的旧检查点直接当作当前状态。
@@ -125,12 +125,13 @@ checkpoint_reason: milestone
 - 是否有比检查点更新的任务状态、事件回执或审查结果；
 - 是否有未处理依赖、阻塞和文件冲突；
 - 下一步动作是否仍然有效。
+- [ ] 已检查 PM 定向通知目录中不在 handled_notice_ids 内的通知，且 open_action_notice_ids 中的事项已按协议闭环或转入等待 PM 状态。
 
 若有更新的权威记录，应以权威记录为准并修订恢复摘要。若存在无法解释的矛盾，停止相关写入并询问 PM/用户。
 
 ## 10. 恢复后报告
 
-用简短报告说明：角色、状态版本、最新检查点 ID、当前任务、最后完成步骤、下一步动作、阻塞/未决事项、发现的更新记录或冲突。不要只回复“已恢复”。
+用简短报告说明：角色、状态版本、最新检查点 ID、当前任务、最后完成步骤、下一步动作、阻塞/未决事项、未处理定向通知（无则写无）、发现的更新记录或冲突。不要只回复“已恢复”。
 
 ## 11. 限制
 

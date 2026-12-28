@@ -7,7 +7,10 @@
 | 两空间工作区 | 治理与实现分离，权限和生命周期不同 | `01-Governance/`、`02-Implementation/` | 每个项目工作区按此划分；两空间可各自独立建 Git 仓库 |
 | PM 中心制 | 谁拆任务、谁分派、谁关闭任务 | `01-Governance/PM/pm.md`、`PM/AGENTS.md` | 用户启动 PM 会话，按 `EVENT_PROTOCOL.md` 检查收件箱 |
 | 动态角色规划 | 不同项目需要不同专业角色 | `01-Governance/project-roles/ACTIVE_ROLES.md`、`_ROLE_TEMPLATE/` | PM 先分析项目，再创建角色目录与唯一 Skill；不要机械启用全部角色 |
-| 异步文件回执 | 多个 Agent 会话不互相等待 | `01-Governance/protocols/EVENT_PROTOCOL.md`、`PM/inbox/` | 执行角色把提交通知、审查结果、阻塞报告写入 PM 收件箱 |
+| 异步文件回执 | 多个 Agent 会话不互相等待 | `01-Governance/protocols/EVENT_PROTOCOL.md`、`PM/inbox/` | 执行角色把提交通知、审查结果、阻塞报告和澄清请求写入 PM 收件箱对应目录；更正用 `EVENT_CORRECTION` 引用原事件 |
+| 提交前新鲜度与环境实测来源 | 防止把上游旧快照/旧未决项写进冻结交付和回执 | `01-Governance/protocols/TASK_PROTOCOL.md` §5–§6、`QUALITY_GATE.md` §4、`TASK_TEMPLATE.md`、`SUBMISSION_RECEIPT_TEMPLATE.md` | 定稿交付 commit 前核对本次实测环境与增量决策/基线变化，严格区分“本任务未做”与“当前未解决” |
+| PM 定向通知（Outbox Notices） | 运行中的任务错过 PM 中途写入的安全/范围/停止变更 | `EVENT_PROTOCOL.md` §10、`PM/outbox/notices/`、`ROLE_NOTICE_TEMPLATE.md`、角色 `AGENTS.md` | PM 先落正式依据再发只读通知；角色在启动、高风险子步骤前、里程碑和提交前检查；已读状态记自己 `CURRENT_STATE.md` |
+| 事件更正与澄清回执 | 回执错句不能改、更正触发重复派审、澄清无收件目录 | `EVENT_PROTOCOL.md` §2–§6、`PM/inbox/clarifications/`、`EVENT_CORRECTION_TEMPLATE.md` | `EVENT_CORRECTION` 关联原 `event_id` 投对应 `new/`，PM 登记关联但不新建审查；`CLARIFICATION_REQUESTED` 进 `clarifications/new/` |
 | 人工触发调度 | 不要求 PM 常驻轮询 | `README.md` §5 操作口令 | 用户在合适时机让 PM 检查收件箱 |
 | 任务状态双向一致 | 任务文件与文件夹队列不同步 | `01-Governance/protocols/TASK_PROTOCOL.md`、`project-roles/*/tasks/` | `status` 字段是权威，状态变化同步移动文件 |
 | 两重质量验证 | 防止“自己说完成就算完成” | `01-Governance/protocols/QUALITY_GATE.md` | 执行角色自检 + 独立专业审查；低风险项目由 PM 兼任二级审查 |

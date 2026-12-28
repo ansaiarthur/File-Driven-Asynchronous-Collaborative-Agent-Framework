@@ -31,9 +31,13 @@ PM 必须识别项目需要哪些第二级审查能力。可以由一个多领�
 
 PM 创建目录、Skill、AGENTS、context 和状态/任务队列；登记 ACTIVE_ROLES；定义文件访问和权限；为角色分配任务前完成项目摘要加载和职责确认。必要时由用户批准角色规划。
 
+PM 创建专业角色目录时必须从 `_ROLE_TEMPLATE/` 复制 `AGENTS.md`、`role-id.md`、`state/`、`context/`、`handoffs/`、`tasks/` 等结构，实例化所有文件中的 `[role-id]` / `[ROLE-ID]` 占位符为真实 `role_id`；**特别检查 `AGENTS.md` 中的定向通知路径已替换为实际 `role_id`**（不得残留 `[role-id]` 或 `<role-id>`）；核对通知检查时点与只读通知目录权限已写入角色 `AGENTS.md` 和 Skill。
+
 ## 7. 修改/合并角色
 
 先分析影响：在途任务、专属文档、写入权限、审查权限、协作依赖。建立交接清单和责任迁移，再更新 Skill、角色清单和任务负责人。不可仅改目录名而不更新引用。
+
+若角色职责、权限或关键协议变更会影响正在 `ACTIVE` 的任务，PM 在更新角色 `AGENTS.md`/Skill/权限文件后，按 `EVENT_PROTOCOL.md` §10 向受影响角色发送定向通知（通常 `ACTION_REQUIRED`），提醒其重新读取新版入口文件，避免运行中会话继续使用启动时读入的旧 `AGENTS.md` 快照。
 
 ## 8. 暂停/退役
 

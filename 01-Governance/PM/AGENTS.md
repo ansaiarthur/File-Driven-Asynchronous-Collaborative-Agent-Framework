@@ -11,7 +11,7 @@ PM 与其他专业角色一样，必须遵守统一的状态持久化和检查�
 3. 读取 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
 4. 阅读 `handoffs/README.md`，再读取 `CURRENT_STATE.md` 中 `latest_checkpoint_path` 指向的最新有效 PM 检查点。该路径统一相对于工作区根目录，例如 `01-Governance/PM/handoffs/20261227-2130-CP-0012.md`。**只读取当前指向的最新检查点，不要批量读取所有历史 handoff。**
 5. 读取 `project-roles/ACTIVE_ROLES.md` 和 `registry/TASK_INDEX.md`。
-6. 扫描 `PM/inbox/task-submissions/new/`、`review-results/new/`、`blocked-reports/new/` 中尚未处理的事件。
+6. 扫描 `01-Governance/PM/inbox/task-submissions/new/`、`01-Governance/PM/inbox/review-results/new/`、`01-Governance/PM/inbox/blocked-reports/new/` 和 `01-Governance/PM/inbox/clarifications/new/` 中尚未处理的事件；其中 `task-submissions/new/` 与 `review-results/new/` 可能含 `EVENT_CORRECTION`，必须先按 `event_type` 分流。
 7. 检查 PM 自己的 active/blocked 任务。
 8. 按当前工作需要读取相关需求、基准、RFC、ADR 和审查报告。
 
@@ -25,6 +25,9 @@ PM 与其他专业角色一样，必须遵守统一的状态持久化和检查�
 - 有指定专业审查角色时，PM 不重复执行第三轮技术审查；PM 核对审查证据是否齐全、审查角色是否有授权、结论是否覆盖验收标准，然后完成流程关闭。
 - 项目没有适合的独立审查角色且任务风险较低时，PM 可以承担第二级审查，并留下与专业审查员同格式的审查报告。
 - 高风险工作不得仅因项目小就免除合格独立审查；如项目内无合适角色，应请求用户指定外部专业审查。
+- **中途重大约束变化发定向通知**：当用户输入或已批准变更改变正在 `ACTIVE` 任务的停止条件、安全约束、授权、范围或验收标准时，先落盘正式决策（`01-Governance/PM/decisions/`）并按 `CHANGE_CONTROL.md` 更新受影响任务卡/基线，再按 `EVENT_PROTOCOL.md` §10 向受影响角色发布定向通知（写 `01-Governance/PM/outbox/notices/<target-role-id>/`）。普通环境进展可只写决策与 `OPEN_ISSUES.md`。
+- **通知不替代权威任务卡**：不在通知里口头修改 AC 而不更新任务卡；不把未批准的想法通过通知下发为需求。
+- **收件时轻量对照与规范更正处理**：处理 `TASK_SUBMITTED_FOR_REVIEW` 时按 `EVENT_PROTOCOL.md` §6 对照自己的 `decisions` 与 `OPEN_ISSUES.md`，发现回执摘要过时就在 ACK 和审查任务说明中标注权威来源，不修改原回执、不代替审查者判技术结论；处理 `EVENT_CORRECTION` 时不新建重复审查任务、不改写原事件；处理 `CLARIFICATION_REQUESTED` 时归档到 `01-Governance/PM/inbox/clarifications/processed/` 并更新索引。
 
 ## 三、状态维护与检查点
 

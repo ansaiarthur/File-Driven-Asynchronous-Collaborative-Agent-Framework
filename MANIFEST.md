@@ -1,6 +1,6 @@
 # 文档清单
 
-本清单只列随模板复制到新项目的文件（共 88 个文件）。
+本清单只列随模板复制到新项目的文件（共 93 个文件）。
 根目录 `CHANGELOG.md` 与 `docs/`（`FEATURES.md`、`MAINTENANCE.md`、`MAINTENANCE_LOG.md`、`releases/`）是框架仓库自用文档，不随模板复制，不列入本清单。
 
 - `01-Governance/.gitignore`
@@ -10,12 +10,15 @@
 - `01-Governance/PM/handoffs/README.md`
 - `01-Governance/PM/inbox/blocked-reports/new/README.md`
 - `01-Governance/PM/inbox/blocked-reports/processed/README.md`
+- `01-Governance/PM/inbox/clarifications/new/README.md`
+- `01-Governance/PM/inbox/clarifications/processed/README.md`
 - `01-Governance/PM/inbox/review-results/new/README.md`
 - `01-Governance/PM/inbox/review-results/processed/README.md`
 - `01-Governance/PM/inbox/task-submissions/new/README.md`
 - `01-Governance/PM/inbox/task-submissions/processed/README.md`
 - `01-Governance/PM/logs/README.md`
 - `01-Governance/PM/outbox/acknowledgements/README.md`
+- `01-Governance/PM/outbox/notices/README.md`
 - `01-Governance/PM/pm.md`
 - `01-Governance/PM/state/CURRENT_STATE.md`
 - `01-Governance/PM/state/NEXT_ACTIONS.md`
@@ -72,10 +75,12 @@
 - `01-Governance/role-catalog/README.md`
 - `01-Governance/templates/ADR_TEMPLATE.md`
 - `01-Governance/templates/BLOCKED_REPORT_TEMPLATE.md`
+- `01-Governance/templates/EVENT_CORRECTION_TEMPLATE.md`
 - `01-Governance/templates/HANDOFF_TEMPLATE.md`
 - `01-Governance/templates/REVIEW_REPORT_TEMPLATE.md`
 - `01-Governance/templates/RFC_TEMPLATE.md`
 - `01-Governance/templates/ROLE_DEFINITION_TEMPLATE.md`
+- `01-Governance/templates/ROLE_NOTICE_TEMPLATE.md`
 - `01-Governance/templates/SUBMISSION_RECEIPT_TEMPLATE.md`
 - `01-Governance/templates/TASK_TEMPLATE.md`
 - `01-Governance/templates/WORK_LOG_TEMPLATE.md`

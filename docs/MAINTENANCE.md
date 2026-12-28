@@ -39,11 +39,11 @@
 
 ## 4. 发版 / 推送命令（PowerShell）
 
-本机 Git 不在系统 PATH 里，直接输入 `git` 会提示找不到命令，所以下面用 Git 的完整路径。也可以先执行一次 `setx PATH "$env:PATH;D:\Program Files (x86)\Git\cmd"` 然后重开终端，之后就能直接敲 `git`。
+本机 git.exe 路径为 `D:\Program Files (x86)\Git\cmd\git.exe`（部分新会话 PATH 可能已包含它，可直接用 `git`；若提示找不到命令，使用下方完整路径）。下面示例保留完整路径变量写法，稳健可用。
 
 ```powershell
 $git  = 'D:\Program Files (x86)\Git\cmd\git.exe'
-$repo = 'E:\Own projects\DSH多Agent协作开发模式方案\Agent-Project-Framework-v2.3'
+$repo = 'E:\Own projects\多Agent协作开发模式方案\Agent-Project-Framework'
 
 # 1) 看状态与改了哪些文件
 & $git -C $repo status --short
@@ -71,7 +71,7 @@ $repo = 'E:\Own projects\DSH多Agent协作开发模式方案\Agent-Project-Frame
 ## 6. 核对 MANIFEST 的脚本
 
 ```powershell
-$repo = 'E:\Own projects\DSH多Agent协作开发模式方案\Agent-Project-Framework-v2.3'
+$repo = 'E:\Own projects\多Agent协作开发模式方案\Agent-Project-Framework'
 $actual = Get-ChildItem -LiteralPath $repo -Recurse -File -Force |
   Where-Object { $_.FullName -notmatch '\\\.git\\' } |
   ForEach-Object { $_.FullName.Substring($repo.Length + 1) -replace '\\', '/' } |

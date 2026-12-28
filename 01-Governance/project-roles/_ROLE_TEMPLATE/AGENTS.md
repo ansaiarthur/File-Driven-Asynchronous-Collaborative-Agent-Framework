@@ -12,7 +12,8 @@
 4. 阅读 `handoffs/README.md`，读取 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
 5. 根据 `state/CURRENT_STATE.md` 中的 `latest_checkpoint_path`，读取 `handoffs/` 中当前最新有效检查点。该路径统一相对于工作区根目录，例如 `01-Governance/project-roles/[role-id]/handoffs/20261227-2130-CP-0012.md`。只读当前检查点，不要把全部历史 handoff 都载入上下文。
 6. 检查 `tasks/active/`、`blocked/`、`review/`，然后检查 `inbox/` 和 `ready/`。
-7. 读取当前任务引用的项目知识、协议和实践组资料。
+7. 检查 `01-Governance/PM/outbox/notices/[role-id]/` 是否存在未在 `state/CURRENT_STATE.md` 的 `handled_notice_ids` 中记录的定向通知；存在时按 `01-Governance/protocols/EVENT_PROTOCOL.md` §10 处理。若有未闭环的 `URGENT_STOP` 或 `ACTION_REQUIRED`，先处理或按协议报告，再继续受影响的工作；目录不存在视为无通知，也不为空扫描改写状态文件。
+8. 读取当前任务引用的项目知识、协议和实践组资料。
 
 若 `latest_checkpoint_path` 为空，继续依据状态文件和任务文件恢复；若路径不存在、版本不匹配或内容与任务文档冲突，按 `SESSION_RECOVERY.md` 核验，不得自行猜测。
 
@@ -20,12 +21,16 @@
 
 按照 `protocols/TASK_PROTOCOL.md` 认领和流转任务；按 `QUALITY_GATE.md` 进行第一级自检；按 `EVENT_PROTOCOL.md` 写回执；按 `FILE_CONCURRENCY.md` 管理共享文件。
 
+- **定向通知检查（每次到达检查点必须现查文件，不凭会话记忆）：** 在①开始新的高风险/系统级子步骤前、②里程碑检查点保存前、③交付物定稿与提交前（执行任务为提交 `REVIEW` 前；审查任务为提交审查报告前）重新读取并执行 `01-Governance/protocols/EVENT_PROTOCOL.md` §10，检查 `01-Governance/PM/outbox/notices/[role-id]/`。若正在处理或可能收到 `URGENT_STOP`，开始任何受影响的新动作前先检查；一旦发现 `URGENT_STOP` 立即暂停受影响操作。
+- **定稿前新鲜度核对：** 在交付物定稿、提交交付 commit、填写第一级自检并把任务改为 `REVIEW`（或提交审查报告）前，必须重新读取并执行 `01-Governance/protocols/TASK_PROTOCOL.md` §6 和 `01-Governance/protocols/QUALITY_GATE.md` §4 的“本次环境实测与外部输入刷新”要求；不得把上游任务的旧环境快照当作本次实测环境，也不得把“本任务未处理”写成“截至现在仍未解决”。
+
 ## 三、状态与检查点维护
 
 - 认领任务、改变任务状态、完成重要工作步骤、产生交付物、遇到阻塞、提交审查或收到审查意见时，更新相关任务和状态文件。
 - 每个重要里程碑后创建新的 `handoffs/` 检查点，不要只在会话结束时总结。
 - 写入检查点后，更新 `state/CURRENT_STATE.md` 的 `latest_checkpoint_id`、`latest_checkpoint_path`、`checkpoint_created_at` 和 `state_version`；在 `NEXT_ACTIONS.md` 记录接续动作，在 `OPEN_ISSUES.md` 记录仍未解决的问题及其依据。
 - 检查点只记录恢复工作所需的精确信息和权威文件路径，不复制大段项目文档或聊天记录。
+- 定向通知处理后，只在本角色 `state/CURRENT_STATE.md` 的“定向通知处理状态”、任务执行记录、`logs/` 或必要的 `OPEN_ISSUES.md` 中记录结果与 `notice_id`。不得修改、移动或删除 `01-Governance/PM/outbox/` 下的通知原件，也不得把通知文件放进 `tasks/inbox/`。
 
 ## 四、会话恢复与上下文压缩
 
@@ -37,7 +42,7 @@
 
 ## 五、目录规则
 
-- `tasks/inbox/`：PM 新派发任务。
+- `tasks/inbox/`：只放 PM 新派发的任务卡；PM 定向通知位于 `01-Governance/PM/outbox/notices/[role-id]/`，不进入 `tasks/inbox/`。
 - `tasks/ready/`：已接收且依赖满足、等待执行的任务。
 - `tasks/active/`：执行中任务。
 - `tasks/blocked/`：当前无法继续的任务。
