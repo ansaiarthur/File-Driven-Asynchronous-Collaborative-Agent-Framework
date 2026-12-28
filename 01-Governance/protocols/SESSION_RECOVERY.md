@@ -22,7 +22,7 @@
 
 - 角色身份、职责和专业边界：角色唯一 Skill 文件。
 - 工作规则：工作区、治理组和角色目录中的 `AGENTS.md` 及协议文件。
-- 当前结构化状态：角色 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`。
+- 当前结构化状态：角色 `state/CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`（维护分工：角色本人维护自己认领、执行、阻塞、提交审查等日常状态流转；PM 在派单、行政关闭、退回返工、取消、改派时按 `TASK_PROTOCOL.md` §5.1 对受影响角色三件套中的行政队列条目做同步写入；除此之外任何专业角色不得互写他人 `state/`）。
 - 任务当前状态与验收条件：任务文件本身。
 - 已批准需求、技术基准和决策：对应正式知识文档、RFC/ADR 和批准记录。
 - 工作连续性、准确停留位置和接续提示：角色 `handoffs/` 中最新有效检查点。
@@ -64,6 +64,8 @@ checkpoint_reason: milestone
 ```
 
 路径统一采用**相对于工作区根目录**的形式，例如 PM：`01-Governance/PM/handoffs/<checkpoint>.md`；专业角色：`01-Governance/project-roles/<role-id>/handoffs/<checkpoint>.md`。所有 Agent 均从工作区根目录解析该路径，不得混用其他基准。
+
+**PM 行政同步后的指针与正文关系（重要）：** PM 在关单、退回、派单、取消、改派后同步角色 `state/` 三件套时，不会替角色伪造新的 handoff 检查点，而是保留 `latest_checkpoint_path` 指向该角色自己最后写的真实检查点，同时更新 `state/` 中的任务队列描述、`state_version` 和 `last_admin_sync_at` 等元数据。因此会出现“`CURRENT_STATE.md` 正文已写明任务 `DONE` 在 `completed/`，而 `latest_checkpoint_path` 指向的旧检查点正文还写着 `REVIEW` 待关闭”的情况——这是**合法且符合预期**的。恢复优先级为：**任务卡当前 `status` 与实际所在目录（以及 `processed/` 回执目录） > `state/` 三件套最新快照 > `latest_checkpoint_path` 旧检查点正文中的任务状态描述**。旧检查点仅用于恢复角色上次离开时的技术上下文、已完成步骤与证据路径，绝不用于推翻其之后已经落盘的 PM 行政操作结果。
 
 ## 5. 检查点保存时机
 
@@ -123,11 +125,15 @@ checkpoint_reason: milestone
 - 角色是否仍为 ACTIVE；
 - 检查点指向的任务是否仍处于对应状态；
 - 是否有比检查点更新的任务状态、事件回执或审查结果；
+- 是否有更新的权威记录（含任务卡 `status`、目录、PM 行政同步写入 `state/` 的 `last_admin_sync_at` 与队列更新）比检查点更新；特别核对检查点正文写的“在 `tasks/review/` 待审查/待 PM 关闭”是否已经被 PM 后续关单、退回或取消所取代；
 - 是否有未处理依赖、阻塞和文件冲突；
-- 下一步动作是否仍然有效。
-- [ ] 已检查 PM 定向通知目录中不在 handled_notice_ids 内的通知，且 open_action_notice_ids 中的事项已按协议闭环或转入等待 PM 状态。
+- 下一步动作是否仍然有效；
+- [ ] 已检查 PM 定向通知目录中不在 handled_notice_ids 内的通知，且 open_action_notice_ids 中的事项已按协议闭环或转入等待 PM 状态；
+- [ ] 已核对本角色 `state/` 三件套与 `tasks/` 各目录中任务卡 `status` 一致（不存在任务卡已在 `completed/` 而 `state/` 仍指向 `review/`，或回执已在 `processed/` 而 `state/` 仍写在 `new/` 的情况）。
 
-若有更新的权威记录，应以权威记录为准并修订恢复摘要。若存在无法解释的矛盾，停止相关写入并询问 PM/用户。
+若有更新的权威记录，应以权威记录为准并修订恢复摘要。
+- **任务状态权威顺序**：任务卡 `status` 与实际目录（以及回执实际在 `new/`/`processed/`） > `state/` 三件套最新内容 > 旧检查点中的历史任务状态描述。若发现 `state/` 三件套滞后于任务卡（例如历史遗留未同步或外部迁移），角色有权也有义务**先修订本角色 `state/` 三件套**使其与任务卡事实一致（在恢复摘要和任务卡/日志中注明修订依据，`state_version` 按既有格式递增，保留通知游标与 `latest_checkpoint_path` 或按本角色正常检查点流程写入新检查点），**不得**反向把任务卡 `status` 改回旧值、把任务文件移回旧队列或重跑已完成工作。
+- 若存在无法解释的矛盾（例如任务卡目录与 frontmatter `status` 本身互相矛盾，或出现两份同 `task_id` 文件），停止相关写入并询问 PM/用户。
 
 ## 10. 恢复后报告
 

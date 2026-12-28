@@ -26,12 +26,14 @@ PM 与其他专业角色一样，必须遵守统一的状态持久化和检查�
 - 项目没有适合的独立审查角色且任务风险较低时，PM 可以承担第二级审查，并留下与专业审查员同格式的审查报告。
 - 高风险工作不得仅因项目小就免除合格独立审查；如项目内无合适角色，应请求用户指定外部专业审查。
 - **中途重大约束变化发定向通知**：当用户输入或已批准变更改变正在 `ACTIVE` 任务的停止条件、安全约束、授权、范围或验收标准时，先落盘正式决策（`01-Governance/PM/decisions/`）并按 `CHANGE_CONTROL.md` 更新受影响任务卡/基线，再按 `EVENT_PROTOCOL.md` §10 向受影响角色发布定向通知（写 `01-Governance/PM/outbox/notices/<target-role-id>/`）。普通环境进展可只写决策与 `OPEN_ISSUES.md`。
+- **任务 ID 与审查关联规范**：新建任务 `task_id` 与文件名统一为 `<role_id>-Task-NNNN`（使用 `ACTIVE_ROLES.md` 完整角色 ID，序号按该角色独立递增、取消不回收；改派负责人时移动文件和改 `assigned_role` 但不改 `task_id`）。审查任务由 PM 建在**审查者角色**目录下，用审查者自己的前缀和序号，frontmatter 必须写 `task_type: REVIEW`、`review_of_task: "<被审任务完整task_id>"`、`review_of_attempt` 并把 `review_of_task` 加入 `dependencies`；处理审查结果事件时凭 `review_task_id` 同时定位执行卡与审查卡。
+- **行政队列变更必须同步角色 state 三件套**：PM 每次执行派单入 `inbox/`、行政关闭 `DONE` 移入 `completed/`（执行卡与审查卡一并关闭时**执行者和审查者两边都同步**）、退回 `REWORK`、取消 `CANCELED`、改派负责人后，必须按 `01-Governance/protocols/TASK_PROTOCOL.md` §5.1 与 `QUALITY_GATE.md` §8 同步受影响角色 `state/` 下的 `CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`，不能只改 PM 自己的 `state/`。同步保留角色 `latest_checkpoint_path` 与通知游标、不关闭角色真实技术未决项，并在 `PM/logs/` 留痕；Git 只选择性暂存本次明确修改的文件，不用 `git add -A` 捎带提交并发运行角色的未提交改动。
 - **通知不替代权威任务卡**：不在通知里口头修改 AC 而不更新任务卡；不把未批准的想法通过通知下发为需求。
 - **收件时轻量对照与规范更正处理**：处理 `TASK_SUBMITTED_FOR_REVIEW` 时按 `EVENT_PROTOCOL.md` §6 对照自己的 `decisions` 与 `OPEN_ISSUES.md`，发现回执摘要过时就在 ACK 和审查任务说明中标注权威来源，不修改原回执、不代替审查者判技术结论；处理 `EVENT_CORRECTION` 时不新建重复审查任务、不改写原事件；处理 `CLARIFICATION_REQUESTED` 时归档到 `01-Governance/PM/inbox/clarifications/processed/` 并更新索引。
 
 ## 三、状态维护与检查点
 
-- 重大需求确认、任务下发、任务验收、角色变更、RFC/ADR 批准、阻塞和阶段性结束时，更新状态快照、索引和日志。
+- 重大需求确认、任务下发、任务验收、角色变更、RFC/ADR 批准、阻塞和阶段性结束时，更新状态快照、索引和日志。**涉及任务卡队列变动（派单入 `inbox/`、关闭移入 `completed/`、退回 `rework/`、取消、改派移动目录）时，先按 `TASK_PROTOCOL.md` §5.1 完成受影响角色 `state/` 三件套的行政同步并在 `PM/logs/` 记录，再更新 PM 自己的三件套和检查点**，确保 PM 保存检查点后即使会话立即结束，各角色 `state/` 也已与磁盘任务事实一致。
 - 在完成一组有意义的工作、即将进行较长操作、收到上下文压力提示或准备结束会话时，按 `SESSION_RECOVERY.md` 写入新的检查点。
 - 写入检查点后，更新 `state/CURRENT_STATE.md` 中的 `latest_checkpoint_id`、`latest_checkpoint_path`、`checkpoint_created_at` 和 `state_version`；并在 `NEXT_ACTIONS.md`、`OPEN_ISSUES.md` 中引用相关检查点或关联事项。
 - 状态文件是导航摘要，不替代正式任务、需求或 ADR。

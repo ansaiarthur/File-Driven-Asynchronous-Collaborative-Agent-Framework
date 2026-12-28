@@ -1,6 +1,7 @@
 ---
 review_id: REV-YYYYMMDD-0001
-task_id: TASK-0000
+task_id: "[被审执行任务完整task_id]"    # 被审执行任务完整 task_id，如 dev-a-Task-0001（不填审查任务自己的 ID）
+review_task_id: null    # 若由独立审查任务执行审查，填审查任务自身完整 task_id（如 reviewer-a-Task-0001）；PM 直接审查且无审查卡时填 null
 attempt: 1
 reviewer_role: "[review-role-id 或 PM]"
 review_mode: INDEPENDENT_ROLE
@@ -17,6 +18,8 @@ result: PENDING
 
 ## 2. 审查依据
 
+- 被审任务 `task_id`：`[与 frontmatter task_id 一致]`
+- 审查任务 `task_id`（`review_task_id`）：`[审查任务完整 task_id 或 NONE（PM 直接审查）]`
 - 任务文件：`[路径]`
 - 需求/接口/基准：`[路径+版本]`
 - 交付版本：`[commit/hash]`

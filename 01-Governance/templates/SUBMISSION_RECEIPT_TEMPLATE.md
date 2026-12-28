@@ -1,14 +1,14 @@
 ---
 event_id: EVT-YYYYMMDD-0001
 event_type: TASK_SUBMITTED_FOR_REVIEW
-task_id: TASK-0000
+task_id: "[完整task_id]"    # 被提交执行任务的完整 task_id，如 dev-a-Task-0003
 from_role: "[executor-role-id]"
 attempt: 1
 created_at: "[ISO-8601 with timezone]"
 status: NEW
 ---
 
-# 任务提交回执：TASK-0000
+# 任务提交回执：[完整 task_id]
 
 ## 提交说明
 

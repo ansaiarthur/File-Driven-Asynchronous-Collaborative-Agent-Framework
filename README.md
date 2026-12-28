@@ -1,4 +1,4 @@
-# 多 Agent 文件驱动项目协作框架 V2.4.0
+# 多 Agent 文件驱动项目协作框架 V2.5.0
 
 > **核心原则：角色可以替换，会话可以销毁，模型可以更换，但项目的工作状态不能依赖它们而消失。**
 > 
@@ -78,7 +78,7 @@ Project-Workspace/
 ### 要求 PM 检查所有回执
 
 ```text
-请按 EVENT_PROTOCOL.md 检查 PM 收件箱中的新任务提交通知、审查结果、阻塞报告以及 clarifications 中的澄清请求；对 task-submissions 和 review-results 中的文件先按 event_type 分流，EVENT_CORRECTION 按更正规则处理、不要新建重复审查任务。对每个事件进行去重、核对关联任务和交付证据，并顺带核对回执未决项与最新 PM 决策是否一致（差异在 ACK 和审查说明中注明，不改原回执），按 QUALITY_GATE.md 处理；需要独立审查的，请向 ACTIVE_ROLES.md 中具备相应审查能力的角色下发审查任务。通过后按协议关闭任务；不通过则安排返工。不要把未验收任务标记为 DONE。最后更新索引和 PM 状态并汇报结果。
+请按 EVENT_PROTOCOL.md 检查 PM 收件箱中的新任务提交通知、审查结果、阻塞报告以及 clarifications 中的澄清请求；对 task-submissions 和 review-results 中的文件先按 event_type 分流，EVENT_CORRECTION 按更正规则处理、不要新建重复审查任务。对每个事件进行去重、核对关联任务和交付证据，并顺带核对回执未决项与最新 PM 决策是否一致（差异在 ACK 和审查说明中注明，不改原回执），按 QUALITY_GATE.md 处理；需要独立审查的，请向 ACTIVE_ROLES.md 中具备相应审查能力的角色下发审查任务：审查任务 task_id 使用审查者角色自己的 <role_id>-Task-NNNN 前缀与序号并放在审查者 tasks/inbox/，填写 task_type: REVIEW 与 review_of_task（关联被审任务完整 ID）并加入 dependencies。通过后按协议关闭任务；不通过则安排返工。不要把未验收任务标记为 DONE。每次派单、关单、退回返工、取消或改派后，必须按 TASK_PROTOCOL.md §5.1 同步受影响角色（关单含执行者与审查者两边）state/ 下的 CURRENT_STATE.md、NEXT_ACTIONS.md、OPEN_ISSUES.md（保留角色 latest_checkpoint_path 与通知游标、不关闭角色技术未决项），并更新索引、写 PM/logs 同步留痕后再更新 PM 自己的状态与检查点，最后向我汇报结果。
 ```
 
 ### 专业角色完成后
@@ -129,3 +129,9 @@ Project-Workspace/
 - 提交审查前：执行角色必须核实“本次环境”来自本次实测，扫描任务创建后（含认领前后）的外部权威决策与基线变化，更新自己的未决问题后再定稿交付 commit，避免把旧快照写进冻结版本和不可变回执。
 - 运行中重大约束变化：PM 更新正式决策和受影响任务卡后，向 `01-Governance/PM/outbox/notices/<角色ID>/` 发布只读定向通知；执行角色在开始高风险步骤前、里程碑保存前和提交前检查（`URGENT_STOP` 需随时先停受影响动作）。
 - 通知不是任务：通知不放进 `tasks/inbox/`，接收者在自己的 `state/CURRENT_STATE.md` 记录处理状态；更正已发事件用 `EVENT_CORRECTION`，澄清请求统一进 `01-Governance/PM/inbox/clarifications/`。
+
+## 10. V2.5.0 任务角色前缀命名与 PM 角色状态行政同步
+
+- **任务 ID 规范**：新任务 `task_id` 与文件名统一为 `<role_id>-Task-NNNN`（完整角色 ID 前缀 + 角色内独立递增序号，`Task` 大小写固定）；序号取消不回收，`task_id` 改派负责人时不变。审查任务使用审查者角色自己的前缀和序号，通过 `task_type: REVIEW` 与 `review_of_task` 显式关联被审任务（事件与报告以 `review_task_id` 指向审查任务自身）。详见 `01-Governance/protocols/TASK_PROTOCOL.md` §1。
+- **PM 角色状态行政同步**：角色负责自己日常执行流转的 `state/` 更新；PM 在派单、关单（执行卡与审查卡一并关闭时同步执行者与审查者两边）、退回 `REWORK`、取消、改派时，必须同步受影响角色 `state/` 下的 `CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md` 行政队列条目（保留角色 `latest_checkpoint_path` 与通知游标，不关闭角色真实技术未决项）。详见 `TASK_PROTOCOL.md` §5.1 与 `QUALITY_GATE.md` §8。
+- **恢复权威顺序**：新会话按“任务卡 `status` + 实际目录（及回执 `new/`/`processed/` 位置） > `state/` 三件套最新内容 > 旧检查点历史任务状态描述”核对；发现 `state/` 滞后先修正本角色三件套，绝不按旧检查点回退任务状态。详见 `SESSION_RECOVERY.md` §4、§9。

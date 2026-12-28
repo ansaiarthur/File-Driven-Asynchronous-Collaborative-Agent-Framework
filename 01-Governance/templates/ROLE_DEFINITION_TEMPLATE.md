@@ -37,7 +37,7 @@
 ## 权限
 
 - 可读路径：`[项目工作区内只读路径；专业角色包含 01-Governance/PM/outbox/notices/<本角色ID>/（定向通知，只读）]`
-- 可写路径：`[本角色目录及任务授权写入路径；01-Governance/PM/outbox/ 不可写]`
+- 可写路径：`[本角色目录及任务授权写入路径；01-Governance/PM/outbox/ 不可写；本角色 state/ 三件套由本角色日常维护，同时 PM 按 TASK_PROTOCOL.md §5.1 在派单/关单/退回/取消/改派时同步其中行政队列条目，其他专业角色不可写]`
 - 需审批动作：`[需审批的危险/越权操作；角色对 PM 的回应写规定的 01-Governance/PM/inbox/*/new/ 或本角色目录，不写 PM/outbox/]`
 
 ## 角色启用验收

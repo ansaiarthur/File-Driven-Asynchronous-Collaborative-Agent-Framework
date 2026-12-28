@@ -10,6 +10,8 @@
 - state_version：`0`
 - updated_at：`[ISO 8601，含时区]`
 - role_status：`ACTIVE`
+- last_admin_sync_by：`NONE`（最近一次 PM 行政同步来源；无则为 NONE）
+- last_admin_sync_at：`NONE`（最近一次 PM 按 TASK_PROTOCOL.md §5.1 同步三件套的时间，ISO-8601）
 
 ## 最新会话检查点
 
@@ -22,7 +24,7 @@
 
 ## 当前活动任务
 
-- `[TASK-ID / status / task file path / 当前具体步骤]`
+- `[完整 task_id / status / task file path / 当前具体步骤]`
 
 ## 最近完成的里程碑
 

@@ -1,7 +1,7 @@
 ---
 event_id: EVT-BLOCKED-YYYYMMDD-0001
 event_type: TASK_BLOCKED
-task_id: TASK-0000
+task_id: "[完整task_id]"    # 被阻塞任务的完整 task_id，如 dev-a-Task-0003（不要只写后4位序号）
 from_role: "[role-id]"
 attempt: 1
 created_at: "[ISO-8601]"

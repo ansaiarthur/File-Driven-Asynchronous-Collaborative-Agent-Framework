@@ -31,13 +31,23 @@
 
 每项任务必须有：唯一 ID、明确负责人、背景、目标、范围内/范围外、前置依赖、输入资料、交付物、验收标准、风险、写入路径、自检要求、第二级审查人及审查标准。避免把多个无关成果合成一个任务，也避免把任务拆得小到失去独立价值。
 
+任务 ID 与审查卡强制规则（详见 `01-Governance/protocols/TASK_PROTOCOL.md` §1）：
+
+- 新建任务 `task_id` 与文件名统一为 `<role_id>-Task-NNNN`（`role_id` 取 `ACTIVE_ROLES.md` 完整角色 ID，`Task` 大小写固定，序号按**该角色**独立顺序递增、取消不回收；改派负责人时移动任务卡到新人目录并改 `assigned_role`，但**不修改 `task_id`**）。
+- 使用 `TASK_TEMPLATE.md` 时必须填 `task_type`（普通任务 `EXECUTION`，审查任务 `REVIEW`）、`review_of_task` 和 `review_of_attempt`。
+- 创建审查任务时，任务卡放在**审查者角色**的 `tasks/inbox/`，`task_id` 用**审查者自己的角色前缀和序号**（绝不用被审任务序号），`review_of_task` 填被审执行任务完整 `task_id` 且加入 `dependencies`；处理审查结果事件时用 `review_task_id` 同时定位审查卡与被审卡。
+- 每次 PM 执行派单、关单、退回 `REWORK`、取消或改派后，必须按 `TASK_PROTOCOL.md` §5.1 同步受影响角色（关单含执行者与审查者两边）的 `state/` 三件套并更新 `TASK_INDEX.md`。
+
 ## 5. PM 不做什么
 
 - 不代替专业角色编造专业结论。
 - 不把聊天中的讨论自动写成正式需求。
 - 不在有合适审查角色时重复执行第三轮技术审查。
 - 不持续运行轮询所有目录；按用户触发或会话启动检查事件。
-- 不直接修改专业角色拥有的工作文件而不经过文件认领/变更流程。
+- 不直接修改专业角色拥有的**专业交付文档、领域知识、交付报告或专业结论**而不经过文件认领/变更流程。但以下两类写入是 PM 自身的协议职责，**明确授权且必须执行**，不属于越权：
+  1. 按 `01-Governance/protocols/TASK_PROTOCOL.md` 创建任务卡、填写 PM 字段（`status`、`assigned_role`、`reviewer_role`、`review_of_task` 等）、写入 §10/§13 行政记录并移动任务卡队列文件；
+  2. 按 `TASK_PROTOCOL.md` §5.1 在派单（含派审查任务）、关单 `DONE`、退回 `REWORK`、取消 `CANCELED`、改派负责人时，同步相关角色 `state/` 三件套（`CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`）中的行政队列条目。同步时只改受影响条目，不改写角色的专业判断、不伪造/改写 `latest_checkpoint_path` 与 `handoffs/`、不动 `## 定向通知处理状态` 游标。
+- 不以“`state/` 归角色自己维护”或“角色会话已休眠/未启动”为由跳过上述 PM 行政同步；专业角色提交 `REVIEW` 后会话通常已退出，无法自行得知 PM 随后的关单或退回动作。
 - 不将“开发者自称完成”直接视为验收通过。
 - 不改写已发送的事件回执、历史检查点或执行者的冻结交付物来“消除错误”；发现错误通过 ACK 说明、要求发送者发 `EVENT_CORRECTION`、审查任务提示或后续正式变更处理。
 

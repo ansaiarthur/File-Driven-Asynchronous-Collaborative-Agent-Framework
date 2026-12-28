@@ -6,11 +6,11 @@
 
 ## 2. 分支策略
 
-默认主分支保持可构建/可集成。每个开发任务使用短生命周期 feature/fix 分支或独立 worktree。分支名关联任务 ID，例如 `feature/TASK-0018-user-registration`。禁止多个 Agent 同时直接写主分支。
+默认主分支保持可构建/可集成。每个开发任务使用短生命周期 feature/fix 分支或独立 worktree。分支名关联完整任务 `task_id`，例如 `feature/dev-a-Task-0018-user-registration`（历史旧编号任务沿用其原 `task_id`）。禁止多个 Agent 同时直接写主分支。
 
 ## 3. 提交规范
 
-提交信息应包含任务 ID、类型和摘要，例如 `feat(TASK-0018): add user registration endpoint`。提交应小而聚焦；不要提交秘密、构建缓存或无关文件。
+提交信息应包含完整任务 `task_id`、类型和摘要，例如 `feat(dev-a-Task-0018): add user registration endpoint`。提交应小而聚焦；不要提交秘密、构建缓存或无关文件。
 
 ## 4. 测试与 CI
 

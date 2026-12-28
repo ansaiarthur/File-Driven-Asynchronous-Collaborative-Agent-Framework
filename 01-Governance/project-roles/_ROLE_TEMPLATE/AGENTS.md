@@ -17,6 +17,8 @@
 
 若 `latest_checkpoint_path` 为空，继续依据状态文件和任务文件恢复；若路径不存在、版本不匹配或内容与任务文档冲突，按 `SESSION_RECOVERY.md` 核验，不得自行猜测。
 
+**任务卡与 `state/` 交叉核对（每次启动必做）：** `latest_checkpoint_path` 指向的检查点是本角色最后一次写检查点时的快照，之后 PM 可能已经做过关单、退回或派单（PM 会按协议同步 `state/` 三件套，但不会伪造本角色的 handoff 文件）。因此若检查点或 `state/` 写着“任务在 `tasks/review/` 等待审查”或“回执在 PM `new/` 待处理”，而磁盘任务卡实际已是 `status: DONE` 在 `tasks/completed/`（或 `REWORK` 在 `tasks/rework/`），或回执已在 `processed/`：**以任务卡 `status` 和实际目录、回执实际目录为准**，先按 `SESSION_RECOVERY.md` §9 核对并修订本角色 `state/` 三件套使其与事实一致（写明修订依据），再继续后续工作；**绝不**因为旧检查点写着旧状态就把任务移回 `review/`、改回旧 `status` 或重复投递回执。
+
 ## 二、任务执行
 
 按照 `protocols/TASK_PROTOCOL.md` 认领和流转任务；按 `QUALITY_GATE.md` 进行第一级自检；按 `EVENT_PROTOCOL.md` 写回执；按 `FILE_CONCURRENCY.md` 管理共享文件。
@@ -26,7 +28,7 @@
 
 ## 三、状态与检查点维护
 
-- 认领任务、改变任务状态、完成重要工作步骤、产生交付物、遇到阻塞、提交审查或收到审查意见时，更新相关任务和状态文件。
+- 认领任务、改变任务状态、完成重要工作步骤、产生交付物、遇到阻塞、提交审查或收到审查意见时，更新相关任务和状态文件。**角色自己负责执行流转引起的 `state/` 更新；PM 在派单、行政关单、退回返工、取消、改派时也会按 `TASK_PROTOCOL.md` §5.1 同步本角色 `state/` 三件套中的行政队列条目**——角色不得把 PM 写入的合法行政同步（如 `last_admin_sync_by: PM` 或已关闭任务记录）当作越权覆盖回滚掉，而应在后续自己的里程碑检查点中继承这些已生效的任务事实。
 - 每个重要里程碑后创建新的 `handoffs/` 检查点，不要只在会话结束时总结。
 - 写入检查点后，更新 `state/CURRENT_STATE.md` 的 `latest_checkpoint_id`、`latest_checkpoint_path`、`checkpoint_created_at` 和 `state_version`；在 `NEXT_ACTIONS.md` 记录接续动作，在 `OPEN_ISSUES.md` 记录仍未解决的问题及其依据。
 - 检查点只记录恢复工作所需的精确信息和权威文件路径，不复制大段项目文档或聊天记录。

@@ -2,7 +2,7 @@
 
 | event_id | event_type | task_id | from_role | received_at | processing_status | result/ack | processed_at |
 |---|---|---|---|---|---|---|---|
-| `[EVT-ID]` | `[TYPE]` | `[TASK-ID]` | `[role-id]` | `[时间]` | `RECEIVED` | `[说明]` | `[时间]` |
+| `[EVT-ID]` | `[TYPE]` | `[事件对应任务的完整 task_id（审查结果事件填被审任务 ID，审查任务自身 ID 记备注）]` | `[role-id]` | `[时间]` | `RECEIVED` | `[说明]` | `[时间]` |
 
 处理状态：`RECEIVED / PROCESSING / PROCESSED / DUPLICATE / REJECTED`。相同 event_id 只处理一次。一个任务可以因返工有多个 attempt 和多个不同 event_id。
 

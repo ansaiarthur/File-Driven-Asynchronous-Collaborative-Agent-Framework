@@ -81,6 +81,11 @@ PM 在项目启动时识别所需审查能力，并写入 `ACTIVE_ROLES.md`。�
 
 满足后 PM 更新 `status: DONE`、写入接受记录并移动至 completed。若报告缺失、版本不一致或发现明显矛盾，退回补充，不代表 PM 重新执行一次全面专业审查。
 
+**关单与审查结果处理的 state 三件套强制同步（不可省略）：** PM 在移动任务卡（`DONE` 入 `completed/`、`REWORK` 入 `rework/`、`CANCELED` 取消、创建审查卡入审查者 `inbox/`）后、结束本轮工作前，**必须按 `01-Governance/protocols/TASK_PROTOCOL.md` §5.1 同步受影响角色 `state/` 下的 `CURRENT_STATE.md`、`NEXT_ACTIONS.md`、`OPEN_ISSUES.md`**：
+- 关闭被审执行任务时若关联审查任务卡一并关闭，凭事件/报告中的 `review_task_id` 找到审查卡，并**分别同步执行者角色与审查者角色两边的 `state/` 三件套**，不能只改 PM 自己的 `state/`。
+- `CURRENT_STATE.md` 任务指针与队列摘要改为最新目录/`status`，已处理回执引用更正到 `processed/`；`NEXT_ACTIONS.md` 中“等审查/等 PM 关闭”类动作标为 `DONE` 并附审查报告与关闭记录路径，后续动作保留原有用户确认/外部条件门禁；`OPEN_ISSUES.md` 仅将“待审查/待 PM 关闭”类流程等待项更新为闭环并写明依据，**不擅自关闭角色独立记录的技术缺陷、风险或环境限制项**（可在依据列注明已由哪份审查报告确认、后续由哪个任务跟踪）。
+- 同步时保留角色 `latest_checkpoint_path` 指针（不伪造 handoff）与 `## 定向通知处理状态` 游标原值，写前重读、原子替换、在 `PM/logs/` 留痕并更新 `TASK_INDEX.md`。自查确认三件套不再把该任务指向旧队列路径后，再写 PM 自己的状态与检查点。
+
 ## 9. DoD（任务完成定义）
 
 任务只有在以下条件都满足时才能 DONE：交付物存在；第一级自检完成；第二级审查 PASS；必要缺陷关闭或明确接受；证据可追踪；PM/授权验收人完成行政关闭。执行者自称完成或 CI 通过本身均不足以关闭任务。

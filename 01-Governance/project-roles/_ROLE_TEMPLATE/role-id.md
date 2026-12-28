@@ -51,7 +51,7 @@
 
 `[可修改路径、不可修改路径、审批要求、数据访问边界]`
 
-实例化本模板时必须写明：可读路径包含 `01-Governance/PM/outbox/notices/<本角色ID>/`（定向通知，只读）；明确禁止写、移、删 `01-Governance/PM/outbox/` 中的任何文件；处理记录写在本角色 `state/`、`logs/`、`handoffs/` 及任务规定的 PM 收件箱 `new/` 目录；本角色 `state/CURRENT_STATE.md` 的“定向通知处理状态”游标可写。
+实例化本模板时必须写明：可读路径包含 `01-Governance/PM/outbox/notices/<本角色ID>/`（定向通知，只读）；明确禁止写、移、删 `01-Governance/PM/outbox/` 中的任何文件；处理记录写在本角色 `state/`、`logs/`、`handoffs/` 及任务规定的 PM 收件箱 `new/` 目录；本角色 `state/CURRENT_STATE.md` 的“定向通知处理状态”游标可写。权限说明中同时写明：本角色 `state/` 三件套由本角色日常维护，PM 仅按 `TASK_PROTOCOL.md` §5.1 在派单、行政关闭、退回返工、取消、改派时同步其中行政队列条目（不改 `latest_checkpoint_path` 与通知游标），这属于 PM 的合法职责而非越权；除本角色与上述 PM 行政同步外，任何其他专业角色不得写入本角色 `state/`。
 
 ## 10. 工作协议
 

@@ -1,7 +1,7 @@
 ---
 event_id: EVT-YYYYMMDD-0001
 event_type: EVENT_CORRECTION
-task_id: TASK-0000
+task_id: "[完整task_id]"    # 与被更正原事件的 task_id 保持一致（完整 task_id；历史旧编号卡沿用其原 task_id）
 from_role: "[发送角色 role-id]"
 attempt: 1
 created_at: "[ISO-8601，含时区]"
@@ -17,7 +17,7 @@ related_notice_id: null
 - 原 `event_id`：`[与 related_event_id 一致]`
 - 原事件位置：`[当前找到的原事件路径，如 01-Governance/PM/inbox/.../processed/...]`
 - 原事件类型：`[如 TASK_SUBMITTED_FOR_REVIEW / REVIEW_PASSED / REVIEW_FAILED]`
-- 关联任务与交付版本：`[TASK-ID / attempt / commit 或交付版本]`
+- 关联任务与交付版本：`[完整 task_id / attempt / commit 或交付版本]`
 
 ## 更正原因与范围
 

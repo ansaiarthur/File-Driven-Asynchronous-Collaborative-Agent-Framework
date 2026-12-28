@@ -39,6 +39,8 @@ PM 创建专业角色目录时必须从 `_ROLE_TEMPLATE/` 复制 `AGENTS.md`、`
 
 若角色职责、权限或关键协议变更会影响正在 `ACTIVE` 的任务，PM 在更新角色 `AGENTS.md`/Skill/权限文件后，按 `EVENT_PROTOCOL.md` §10 向受影响角色发送定向通知（通常 `ACTION_REQUIRED`），提醒其重新读取新版入口文件，避免运行中会话继续使用启动时读入的旧 `AGENTS.md` 快照。
 
+角色合并、负责人迁移或未完成任务移交时，PM 除更新 `TASK_INDEX.md` 和移动任务卡外，必须按 `01-Governance/protocols/TASK_PROTOCOL.md` §1.4 与 §5.1 **同时同步原角色和新角色双方的 `state/` 三件套**（`task_id` 保持原值不变），确保旧角色不再把已移交任务当作自己的待办、新角色能在自己的 `state/` 中看到移交来的任务。
+
 ## 8. 暂停/退役
 
 暂停角色不再领取新任务；已认领任务继续完成或迁移。退役前所有任务必须 DONE/CANCELED 或明确转交，锁和权限撤销，历史文件保留，ACTIVE_ROLES 状态更新为 RETIRED。

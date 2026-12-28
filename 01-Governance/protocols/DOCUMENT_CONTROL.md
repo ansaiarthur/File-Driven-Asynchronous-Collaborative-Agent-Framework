@@ -7,7 +7,8 @@
 - 架构/技术决定：已批准 ADR。
 - 当前技术约束：`knowledge/TECH_BASELINE.md`。
 - 当前 UI 标准：`knowledge/UI_BASELINE.md`。
-- 任务状态：唯一任务文件的 status 字段。
+- 任务状态：唯一任务文件的 status 字段（与所在队列目录对应）。
+- 角色当前队列与待办导航：角色 `state/` 三件套（由角色本人日常维护，PM 在派单/关单/退回/取消/改派时按 `TASK_PROTOCOL.md` §5.1 同步其中行政队列条目；若与任务卡 `status`/目录不一致，以任务卡 `status` 与目录为准并修正三件套）。
 - 事件是否处理：事件索引及 processed 归档。
 - PM 收件箱事件（含 `CLARIFICATION_REQUESTED` 与 `EVENT_CORRECTION`）是否已处理：`registry/EVENT_INDEX.md` 及对应 `01-Governance/PM/inbox/` 目录的 `processed/` 归档。
 - PM 定向通知是否已处理：接收角色 `state/CURRENT_STATE.md` 的“定向通知处理状态”及任务卡执行记录/事件回执；通知文件本身不作为需求、任务 AC 或基线的权威来源（其 `source_refs` 指向的文件才是权威依据）。

@@ -63,7 +63,7 @@ PM/inbox/
 |---|---|---|
 | `related_event_id` | `EVENT_CORRECTION` **必填** | 被更正的原 `event_id` |
 | `related_notice_id` | 涉及 PM 定向通知的事件建议填写，默认 `null` | 关联的 `NTC-...` 通知 ID（如 `URGENT_STOP` 引起的 `TASK_BLOCKED` 或 `CLARIFICATION_REQUESTED`，以及通知相关更正） |
-| `review_task_id` | 审查相关事件按需填写 | 关联的审查任务 ID（沿用现有字段） |
+| `review_task_id` | 审查结果事件（`REVIEW_PASSED` / `REVIEW_FAILED` / `REVIEW_BLOCKED`）在存在独立审查任务卡时填写 | 关联的审查任务**自身**完整 `task_id`（即审查者角色的 `<role_id>-Task-NNNN`，不含尖括号占位）；注意此类事件的 `task_id` 始终填**被审执行任务**的完整 `task_id`，二者不要混填（详见 `TASK_PROTOCOL.md` §1.5） |
 | `review_report` | 审查结果事件按需填写 | 审查报告路径（沿用现有字段） |
 
 `EVENT_CORRECTION` 使用 `01-Governance/templates/EVENT_CORRECTION_TEMPLATE.md`；`TASK_BLOCKED` 使用 `01-Governance/templates/BLOCKED_REPORT_TEMPLATE.md`（其中 `related_notice_id` 为可选字段）；`TASK_SUBMITTED_FOR_REVIEW` 使用 `01-Governance/templates/SUBMISSION_RECEIPT_TEMPLATE.md`。

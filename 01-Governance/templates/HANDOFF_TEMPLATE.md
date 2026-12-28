@@ -17,7 +17,7 @@
 
 - 当前角色状态：`[ACTIVE / ...]`
 - 当前阶段：`[说明]`
-- 当前活动任务：`[TASK-ID；没有则 NONE]`
+- 当前活动任务：`[完整 task_id；没有则 NONE]`
 - 任务文件路径：`[路径]`
 - 当前任务状态：`[READY / ACTIVE / BLOCKED / REVIEW / REWORK 等]`
 

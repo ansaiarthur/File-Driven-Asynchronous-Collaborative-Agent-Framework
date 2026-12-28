@@ -30,7 +30,7 @@ status: PUBLISHED
 
 ## 需要重新读取的权威文件
 
-- 任务卡：`[01-Governance/project-roles/.../TASK-XXXX.md 或 无需变更]`
+- 任务卡：`[01-Governance/project-roles/<role_id>/tasks/<queue>/<完整task_id>.md 或 无需变更（填完整 task_id 对应路径，不含尖括号占位）]`
 - 权威决策/基线/变更：`[与 source_refs 对应的文件及章节]`
 
 ## 接收方回执方式（由上方 level 决定，角色按协议执行）

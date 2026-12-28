@@ -2,6 +2,14 @@
 
 只记录框架仓库维护过程中的事实：日期、改了什么、为什么、对应提交、下一步。不贴聊天记录，不重复 `CHANGELOG.md` 的版本详细内容。
 
+## 2026-12-29
+
+- v2.5.0（仅本地 commit，不 push、不打 tag）：根据用户在存量项目中发现的两个实际协作问题修订框架规则——① PM 关单/派单后未同步执行角色与审查角色 `state/` 三件套（`CURRENT_STATE.md`/`NEXT_ACTIONS.md`/`OPEN_ISSUES.md`），且角色提交审查后会话已休眠不会自行醒来同步；② 全项目共用一个任务流水号导致审查任务与被审执行任务编号跳号混乱、审查关系字段未入模板。
+- 版本号按 `docs/MAINTENANCE.md` §3“新增或修改规则、协议、模板结构：次版本号 +1”定为 `v2.5.0`（由 `v2.4.0` 升级；同时避免覆盖已被外部项目迁移记录引用的 `v2.4.0` 提交内容）。
+- 新增规则：任务 ID 改为 `<role_id>-Task-NNNN`（完整角色 ID 前缀、`Task` 固定大小写、每角色独立顺序编号、取消不回收、改派不改 `task_id`）；审查卡用审查者自己的前缀与序号，模板与协议正式定义 `task_type`、`review_of_task`、`review_of_attempt` 与事件/报告 `review_task_id`；确立 PM 在派单/关单（含执行者与审查者两边）/退回 `REWORK`/取消/改派时必须同步受影响角色 `state/` 三件套行政条目的职责与有限写权限（保留 `latest_checkpoint_path` 与通知游标、不关角色技术未决项、原子写与选择性 Git 暂存），以及新会话按“任务卡 `status`+目录 > `state/` > 旧检查点状态描述”权威顺序恢复和角色自愈核对规则。
+- 修改 29 个随模板分发的现有协议/规则/模板文件（`01-Governance/` 内 28 个 + 根 `AGENTS.md`）及 `README.md`（共 30 个文件在 `MANIFEST.md` 93 项内），未增删模板文件，`MANIFEST.md` 保持 93 项不变；同步更新 `CHANGELOG.md`、`docs/FEATURES.md`、`docs/MAINTENANCE_LOG.md`，新建 `docs/releases/v2.5.0.md`（合计 33 改 + 1 增 = 34 个文件变动）。
+- 本次只修改源框架仓库，未修改任何存量项目工作区文件；存量项目的落地执行提示词另行交付给仓库所有者决定何时交给对应 PM 执行。
+
 ## 2026-12-28
 
 - 新建根目录 `docs/`（框架仓库自用，不随模板复制）；将根目录 `CHANGELOG-v2.3.1.md`、`CHANGELOG-v2.3.2.md` 移到 `docs/releases/v2.3.1.md`、`docs/releases/v2.3.2.md`。

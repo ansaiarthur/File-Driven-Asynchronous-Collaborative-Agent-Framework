@@ -13,6 +13,8 @@
 | 事件更正与澄清回执 | 回执错句不能改、更正触发重复派审、澄清无收件目录 | `EVENT_PROTOCOL.md` §2–§6、`PM/inbox/clarifications/`、`EVENT_CORRECTION_TEMPLATE.md` | `EVENT_CORRECTION` 关联原 `event_id` 投对应 `new/`，PM 登记关联但不新建审查；`CLARIFICATION_REQUESTED` 进 `clarifications/new/` |
 | 人工触发调度 | 不要求 PM 常驻轮询 | `README.md` §5 操作口令 | 用户在合适时机让 PM 检查收件箱 |
 | 任务状态双向一致 | 任务文件与文件夹队列不同步 | `01-Governance/protocols/TASK_PROTOCOL.md`、`project-roles/*/tasks/` | `status` 字段是权威，状态变化同步移动文件 |
+| 角色前缀任务 ID 与显式审查关联 | 全项目共用一个流水号导致审查任务与被审任务编号跳号混乱、靠前缀简称或尾号猜关系 | `TASK_PROTOCOL.md` §1、`TASK_TEMPLATE.md`、`TASK_INDEX.md`、`REVIEW_REPORT_TEMPLATE.md`、`EVENT_PROTOCOL.md` | 新任务 `<role_id>-Task-NNNN`（完整角色 ID，序号按角色独立递增、取消不回收，改派不改 `task_id`）；审查卡用审查者前缀序号，以 `task_type: REVIEW` 与 `review_of_task` 关联被审任务 |
+| PM 行政同步角色 state 三件套 | PM 关单/派单/退回只移任务卡，角色会话已休眠导致 `state/` 三件套长期失真；权限边界模糊 | `TASK_PROTOCOL.md` §5.1、`QUALITY_GATE.md` §8、`SESSION_RECOVERY.md` §2/§4/§9、`FILE_CONCURRENCY.md` §2、`PM/pm.md` §5、角色 `AGENTS.md` | 角色管日常流转，PM 在派单/关单/退回/取消/改派时强制同步受影响角色三件套行政条目（关单含执行者与审查者两边）；保留角色 `latest_checkpoint_path` 与通知游标、不关技术未决项；新会话按任务卡 `status`+目录权威顺序自愈核对 |
 | 两重质量验证 | 防止“自己说完成就算完成” | `01-Governance/protocols/QUALITY_GATE.md` | 执行角色自检 + 独立专业审查；低风险项目由 PM 兼任二级审查 |
 | 变更控制（Idea / RFC / ADR / Changelog） | 区分想法、提案、决策与已落地变化 | `01-Governance/protocols/CHANGE_CONTROL.md`、`changes/` | Idea 放 `ideas/`；实质变更走 RFC；重大技术取舍写 ADR；落地后写 changelog |
 | 文档治理 | 多份文档互相冲突、失真 | `01-Governance/protocols/DOCUMENT_CONTROL.md` | 单一事实来源；引用不复制；被替代文档标 `DEPRECATED` |
