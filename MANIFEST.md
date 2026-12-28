@@ -1,6 +1,7 @@
 # 文档清单
 
-本包包含以下文件（共 89 个文件）：
+本清单只列随模板复制到新项目的文件（共 88 个文件）。
+根目录 `CHANGELOG.md` 与 `docs/`（`FEATURES.md`、`MAINTENANCE.md`、`MAINTENANCE_LOG.md`、`releases/`）是框架仓库自用文档，不随模板复制，不列入本清单。
 
 - `01-Governance/.gitignore`
 - `01-Governance/AGENTS.md`
@@ -87,7 +88,6 @@
 - `02-Implementation/src/.gitkeep`
 - `02-Implementation/tests/.gitkeep`
 - `AGENTS.md`
-- `CHANGELOG-v2.3.1.md`
-- `CHANGELOG-v2.3.2.md`
 - `README.md`
 - `MANIFEST.md`
+- `框架整体运作图.png`

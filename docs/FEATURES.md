@@ -1,0 +1,23 @@
+# 框架功能总览（FEATURES）
+
+本文件是“现在的框架有什么功能”的入口，**只描述当前状态**，不写历史。功能新增、改名或入口变化时请直接改本表；历史变化写成 `docs/releases/` + `CHANGELOG.md`。
+
+| 功能 | 解决什么问题 | 入口 / 关键文件 | 怎么使用 |
+| --- | --- | --- | --- |
+| 两空间工作区 | 治理与实现分离，权限和生命周期不同 | `01-Governance/`、`02-Implementation/` | 每个项目工作区按此划分；两空间可各自独立建 Git 仓库 |
+| PM 中心制 | 谁拆任务、谁分派、谁关闭任务 | `01-Governance/PM/pm.md`、`PM/AGENTS.md` | 用户启动 PM 会话，按 `EVENT_PROTOCOL.md` 检查收件箱 |
+| 动态角色规划 | 不同项目需要不同专业角色 | `01-Governance/project-roles/ACTIVE_ROLES.md`、`_ROLE_TEMPLATE/` | PM 先分析项目，再创建角色目录与唯一 Skill；不要机械启用全部角色 |
+| 异步文件回执 | 多个 Agent 会话不互相等待 | `01-Governance/protocols/EVENT_PROTOCOL.md`、`PM/inbox/` | 执行角色把提交通知、审查结果、阻塞报告写入 PM 收件箱 |
+| 人工触发调度 | 不要求 PM 常驻轮询 | `README.md` §5 操作口令 | 用户在合适时机让 PM 检查收件箱 |
+| 任务状态双向一致 | 任务文件与文件夹队列不同步 | `01-Governance/protocols/TASK_PROTOCOL.md`、`project-roles/*/tasks/` | `status` 字段是权威，状态变化同步移动文件 |
+| 两重质量验证 | 防止“自己说完成就算完成” | `01-Governance/protocols/QUALITY_GATE.md` | 执行角色自检 + 独立专业审查；低风险项目由 PM 兼任二级审查 |
+| 变更控制（Idea / RFC / ADR / Changelog） | 区分想法、提案、决策与已落地变化 | `01-Governance/protocols/CHANGE_CONTROL.md`、`changes/` | Idea 放 `ideas/`；实质变更走 RFC；重大技术取舍写 ADR；落地后写 changelog |
+| 文档治理 | 多份文档互相冲突、失真 | `01-Governance/protocols/DOCUMENT_CONTROL.md` | 单一事实来源；引用不复制；被替代文档标 `DEPRECATED` |
+| 会话恢复与检查点 | 上下文压缩、换会话、换模型后任务断档 | `01-Governance/protocols/SESSION_RECOVERY.md`、各角色 `state/` 与 `handoffs/` | 启动读三个状态文件，按 `CURRENT_STATE.md` 的 `latest_checkpoint_path` 读最新检查点（v2.3.1、v2.3.2） |
+| 角色模板 | 新建角色时少漏文件 | `01-Governance/project-roles/_ROLE_TEMPLATE/` | 复制模板目录后填写 `role-id.md`、`AGENTS.md` 和唯一 Skill |
+| 实践组开发流程 | 代码实现与治理流程脱节 | `01-Governance/protocols/IMPLEMENTATION_WORKFLOW.md`、`02-Implementation/AGENTS.md` | 任务关联代码提交与测试证据 |
+| 文件并发控制 | 多角色同时写同一文件 | `01-Governance/protocols/FILE_CONCURRENCY.md` | 单一写入者、认领/锁、Git 版本记录 |
+| 安全与信任边界 | 隐私、权限、不可逆操作风险 | `01-Governance/protocols/SECURITY_AND_TRUST.md` | 高风险事项不跳过独立审查 |
+| 角色生命周期 | 角色何时启用、暂停、归档 | `01-Governance/protocols/ROLE_LIFECYCLE.md`、`ACTIVE_ROLES.md` | 只有 `ACTIVE` 状态角色可领取新任务 |
+| 想法池 | 未评估想法直接变开发指令 | `01-Governance/ideas/` | `inbox → evaluating → accepted/rejected` |
+| 注册表与索引 | 任务、事件、决策难追踪 | `01-Governance/registry/` | 维护 `TASK_INDEX.md`、`EVENT_INDEX.md`、`DECISION_INDEX.md` |

@@ -95,6 +95,8 @@ Project-Workspace/
 
 ## 7. 文档地图
 
+**模板内容（随项目工作区复制）**
+
 - 全局入口：`AGENTS.md`
 - PM 职责：`01-Governance/PM/pm.md`
 - 动态角色总表：`01-Governance/project-roles/ACTIVE_ROLES.md`
@@ -103,6 +105,14 @@ Project-Workspace/
 - 文件回执：`01-Governance/protocols/EVENT_PROTOCOL.md`
 - 会话接管：`01-Governance/protocols/SESSION_RECOVERY.md`
 - 其他协议见 `01-Governance/protocols/`。
+
+**框架仓库自用文档（不随模板复制）**
+
+- 版本更新日志总索引：`CHANGELOG.md`
+- 每个版本的详细说明：`docs/releases/`
+- 功能总览：`docs/FEATURES.md`
+- 维护手册（怎么改、怎么自检、怎么发版）：`docs/MAINTENANCE.md`
+- 维护日志（某天改了什么、待办）：`docs/MAINTENANCE_LOG.md`
 
 ## 8. V2.3.2 工作状态持续保存原则
 
