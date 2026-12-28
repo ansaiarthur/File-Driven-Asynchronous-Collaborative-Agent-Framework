@@ -9,6 +9,7 @@
 - 新增规则：任务 ID 改为 `<role_id>-Task-NNNN`（完整角色 ID 前缀、`Task` 固定大小写、每角色独立顺序编号、取消不回收、改派不改 `task_id`）；审查卡用审查者自己的前缀与序号，模板与协议正式定义 `task_type`、`review_of_task`、`review_of_attempt` 与事件/报告 `review_task_id`；确立 PM 在派单/关单（含执行者与审查者两边）/退回 `REWORK`/取消/改派时必须同步受影响角色 `state/` 三件套行政条目的职责与有限写权限（保留 `latest_checkpoint_path` 与通知游标、不关角色技术未决项、原子写与选择性 Git 暂存），以及新会话按“任务卡 `status`+目录 > `state/` > 旧检查点状态描述”权威顺序恢复和角色自愈核对规则。
 - 修改 29 个随模板分发的现有协议/规则/模板文件（`01-Governance/` 内 28 个 + 根 `AGENTS.md`）及 `README.md`（共 30 个文件在 `MANIFEST.md` 93 项内），未增删模板文件，`MANIFEST.md` 保持 93 项不变；同步更新 `CHANGELOG.md`、`docs/FEATURES.md`、`docs/MAINTENANCE_LOG.md`，新建 `docs/releases/v2.5.0.md`（合计 33 改 + 1 增 = 34 个文件变动）。
 - 本次只修改源框架仓库，未修改任何存量项目工作区文件；存量项目的落地执行提示词另行交付给仓库所有者决定何时交给对应 PM 执行。
+- 本地提交 `b3f6c2d`（完整 SHA `b3f6c2d7a70f924ce6cce2a8dc0612dd3f5c33b8`）：升级至 v2.5.0，固化角色前缀任务 ID、显式审查关联与 PM 对角色 state 三件套的行政同步规则；仅本地提交，未推送。
 
 ## 2026-12-28
 
