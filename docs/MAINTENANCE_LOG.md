@@ -14,6 +14,7 @@
 - 模板侧修改 18 个现有规则/协议/模板文件、新增 5 个模板文件（`PM/outbox/notices/README.md`、`PM/inbox/clarifications/new/README.md`、`PM/inbox/clarifications/processed/README.md`、`templates/ROLE_NOTICE_TEMPLATE.md`、`templates/EVENT_CORRECTION_TEMPLATE.md`），并同步更新 `MANIFEST.md`（88 → 93，以脚本核对实际文件数为准）。
 - 修正 `docs/MAINTENANCE.md` 中两处已失效的 `$repo` 路径（旧路径含多余的 `DSH` 目录层级与 `-v2.3` 后缀，实测不存在），改为当前源仓库路径 `E:\Own projects\多Agent协作开发模式方案\Agent-Project-Framework`；同时更新该手册中 git 可执行文件路径说明。
 - 核实事实（不改上方第 12 行旧记录）：本次升级前预检时，当前本地 `main` 与本地 `origin/main` 跟踪引用均指向 `dbd361f`（当时本地未领先该跟踪引用，工作区干净）；此前日志中“待推送、本地领先远端 2 个提交”的状态已发生变化。按用户指令，本次 `v2.4.0` 仅本地 commit，不 push、不打本地 tag，是否推送到 GitHub 与发布 tag `v2.4.0` 仍待用户确认。
+- 提交 `113d601`：升级框架至 v2.4.0（提交前新鲜度与环境实测来源闸门、PM 定向通知、`EVENT_CORRECTION` 与澄清通道）。
 
 ## 2026-12-27
 
